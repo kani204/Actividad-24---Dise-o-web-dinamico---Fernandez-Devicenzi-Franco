@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi DApp - Conectar Wallet</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0c29;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #f6851b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #d97315;
+    }
+    #status {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mi DApp Web3</h1>
+  <p>Hacé clic para conectar tu billetera MetaMask</p>
+
+  <button id="connectButton">Conectar Wallet</button>
+  <p id="status"></p>
+
+  <footer style="margin-top: 50px; font-size: 14px;">
+    Hecho por: Fernandez Devicenzi Franco – 7°2°A – EEST N°1 Eduardo Ader
+  </footer>
+
+  <script>
+    document.getElementById("connectButton").addEventListener("click", async () => {
+      try {
+        if (window.ethereum) {
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          const address = accounts[0];
+          const shortAddress = `${address.slice(0, 6)}...${address.slice(-4)}`;
+          document.getElementById("status").innerText = `Wallet conectada: ${shortAddress}`;
+        } else {
+          document.getElementById("status").innerText = "MetaMask no está instalada.";
+        }
+      } catch (err) {
+        document.getElementById("status").innerText = "Error al conectar la wallet.";
+      }
+    });
+  </script>
+
+</body>
+</html>
